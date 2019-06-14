@@ -4,4 +4,5 @@ Welcome to the meta-cedille wiki!
 
 ## Syntax
 
+- [Statements](Statements)
 - [Terms](Terms)
