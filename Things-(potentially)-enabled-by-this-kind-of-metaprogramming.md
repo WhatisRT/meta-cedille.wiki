@@ -9,3 +9,73 @@ This has been done, see [here](https://github.com/WhatisRT/meta-cedille/blob/mas
 ## Syntax for natural numbers
 
 Implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/ListTest.mced), currently in base 2 with a ν prefix.
+
+# Very likely possible
+
+The features here are similar to features that have been implemented or there is a very clear path on implementing them.
+
+## List notation
+
+The parse rules are similar to the rules for natural numbers, and they would return a list of terms. As there is no way to infer the type parameter, it has to be specified as well, for example with a syntax like `[T| t1 , ... , tn]`. From there, replace that term with `[...[<cons T> t1] ... <nil T> ...]`, which is a simple fold over the list.
+
+## Compilation
+
+To compile a function, one can use erasure on a term and its dependencies to get untyped lambda terms, and then write them to a string in such a way that some compiler for untyped lambda calculus, or scheme, or some other target can read it (this requires recursion on terms). As the meta terms in the theory are part of the pure language, it seems easiest to only allow compilation for terms that erase to pure lambda terms, and work on that restriction later. As it is possible to call the system shell directly, the compiler can then be invoked and a binary can be produced. Note that this will always work, no matter how complicated the syntax becomes! There are also some more advanced features that are potentially possible, see at Speculative.
+
+## Quotation
+
+The syntax for quotation is quite simple: just choose any special bracket or prefix character and put that into a parsing rule. Then, to generate the quoted representation from that term, one has to recurse over it (recursion on terms is currently not implemented, but certainly possible, as it is just a church encoded datatype that should meet all the requirements). Quasiquotation is more difficult and seems to require a reimplementation of the term datatype.
+
+# Probably needs a feature that has not yet been implemented
+
+## Strings
+
+This is generally similar to the entry about list notation, but to allow any unicode character (instead of having to hardcode a list of allowed characters), it is necessary to be able to specify a parse rule like: match any character except `'\' and '"'`, see issue #6.
+
+## Comments
+
+As with strings, comments also need some sort of wildcard parsing rule.
+
+## Parsing with arbitrary functions
+
+While parsing is currently limited to LL1 grammars, it seems possible to break this limitation from within the language itself, as soon as wildcard parsing is available. The way to do this is to have the parser parse any input just as a string. That string then is available to the evaluator, which can do arbitrary things with it.
+
+# Speculative
+
+These entries require a lot more work to do than the above, and as such, while there seems to be no obstruction to implement them, it is more likely that such an obstruction just has not been found yet.
+
+## Inductive datatypes
+
+It seems that the most natural way of doing this would be to follow what has been done in cedille. Writing the parsing rules seems straightforward, then one would apply the theory from [[https://doi.org/10.1007/978-3-319-94821-8_14]], (see also [[https://github.com/cedille/cedille-developments/tree/master/efficient-mendler-prime]]), and finally one would write the recursor in a more natural way for that specific type. The next step would then be to provide nice syntax instead of having to use recursors, but having automatically generated recursors is already really nice.
+
+## Hiding cedille theory
+
+After inductive datatypes are available, it might be interesting to hide the underlying cedille theory and just work with a theory that looks very much like CoIC. To do this, one would introduce a new namespace (i.e. just a prefix, let's call it `new` for now), and then reimplement the term and statement types to prefix everything with `new`, and without the constructors for the cedille specific term constructors. Then, if one switches to an evaluator, the environment is essentially locked-in into this new namespace, with no way of breaking out.
+
+## Implementing other logics
+
+Similar to what was described in the previous paragraph, it should be possible to formalize other logic systems (like HoTT, ETCS or more generally topos theory or ZFC) within cedille, and then provide convenient syntax to work within that logic and hide access to the underlying theory. Also, cedille could be implemented within itself and potentially be proven consistent there.
+
+## Module system
+
+There are many details to work out here, but there is nothing here that seems difficult. This is interesting: [[https://alhassy.github.io/next-700-module-systems-proposal/]]
+
+## Improved datatypes for compilation
+
+Instead of relying on the encodings that are necessary in cedille, it would be better to compile to types that are more efficient. They should still be isomorphic to the types that were in the original source, but the unary `nat` could be compiled to a binary `bignat` for example, and the `char` datatype would compile to a `uint32` type. Constructors and some other functions (like addition, multiplication, etc.) should also be mapped to their faster equivalents. This could be done via special tags (which then could be automatically generated for inductive datatypes). This should result in already reasonably performant compiled code. 
+
+## IO monad
+
+With the `cmd` statement, it is already possible to make calls to the system shell. This should be enough to provide some basic capabilites for reading/writing files or stdio.
+
+## Implicit arguments, type classes
+
+As errors are reported back when statements are executed, it is possible to try to define a term, and in case the definition fails, try to substitute a variable in the term based on the type error. This probably requires some fine tuning to return errors that contain useful information. This would open up the possibility to have import custom algorithms to infer arguments from libraries.
+
+## Inspecting function definitions
+
+Instead of defining elements of a type directly, the original statement to define elements could be hidden and instead a statement that defines that element and its quoted representation would be available. This would ensure that for almost everything in the context, there would be a quoted representation available as well. This could for example be used to reason about asymptotic runtime performance.
+
+## Do notation
+
+This would probably not be very useful without implicit arguments and a module system of some form but then there seems to be no reason why this shouldn't be possible.
