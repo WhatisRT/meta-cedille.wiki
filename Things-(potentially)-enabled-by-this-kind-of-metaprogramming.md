@@ -8,7 +8,7 @@ This has been done, see [here](https://github.com/WhatisRT/meta-cedille/blob/mas
 
 ## Syntax for natural numbers
 
-Implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/ListTest.mced), currently in base 2 with a ν prefix.
+Implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/ListTest.mced), currently in base 2 with a ν prefix. It would probably be worthwhile to extend this to a base 10 notation, and maybe 8 and 16 as well. Later on, one could think about decimal fractions and scientific notation.
 
 # Very likely possible
 
@@ -25,6 +25,10 @@ To compile a function, one can use erasure on a term and its dependencies to get
 ## Quotation
 
 The syntax for quotation is quite simple: just choose any special bracket or prefix character and put that into a parsing rule. Then, to generate the quoted representation from that term, one has to recurse over it (recursion on terms is currently not implemented, but certainly possible, as it is just a church encoded datatype that should meet all the requirements). Quasiquotation is more difficult and seems to require a reimplementation of the term datatype.
+
+## Lisp style syntax
+
+As the basic lisp syntax of a tree of parentheses is a LL1 grammar, this should be not too difficult. There would be a type `Atom` of valid atoms with corresponding parsing rules, and then a `Sexp` type built on top of it (to deal with erased application, a sexp would be a List (Sexp + Atom + Atom), where the third case is the same as the second with a `-` prefix). The more difficult part would be writing a function that turns Sexps into statements (or terms). To do this, we would need a boolean equality test for atoms (if we only allow strings at the beginning, this wouldn't be too difficult) and then implement a function that branches, depending on the first element in a sexp (which might not be an atom, in which case it should evaluate to one) into different cases, for example for different statements, or a lambda. To write this down without absurd amounts of boilerplate, having a syntax for strings beforehand would be nice (maybe quotation as well). Completing this would be a huge step towards usability, and a great proof-of-concept.
 
 # Probably needs a feature that has not yet been implemented
 
@@ -55,6 +59,10 @@ After inductive datatypes are available, it might be interesting to hide the und
 ## Implementing other logics
 
 Similar to what was described in the previous paragraph, it should be possible to formalize other logic systems (like HoTT, ETCS or more generally topos theory or ZFC) within cedille, and then provide convenient syntax to work within that logic and hide access to the underlying theory. Also, cedille could be implemented within itself and potentially be proven consistent there.
+
+## Self hosting the language
+
+If it is possible to implement the language within itself, this would be worthwhile not only for proving its usefulness as a programming language, but also to improve performance by compiling certain core functionality straight into the system. Say there is a core library that is imported by default, then the compiler could typecheck that library while compiling itself, and compile the terms in that library into the new build of the compiler. This would speed up starting up the language massively without sacrificing on any flexibility. A variant of this might also be usable to compile libraries to a binary that could be imported quickly without the need for parsing or typechecking.
 
 ## Module system
 
