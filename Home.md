@@ -6,3 +6,4 @@ Welcome to the meta-cedille wiki!
 
 - [Statements](Statements)
 - [Terms](Terms)
+- [Grammar](Grammar)
