@@ -30,6 +30,10 @@ The syntax for quotation is quite simple: just choose any special bracket or pre
 
 As the basic lisp syntax of a tree of parentheses is a LL1 grammar, this should be not too difficult. There would be a type `Atom` of valid atoms with corresponding parsing rules, and then a `Sexp` type built on top of it (to deal with erased application, a sexp would be a List (Sexp + Atom + Atom), where the third case is the same as the second with a `-` prefix). The more difficult part would be writing a function that turns Sexps into statements (or terms). To do this, we would need a boolean equality test for atoms (if we only allow strings at the beginning, this wouldn't be too difficult) and then implement a function that branches, depending on the first element in a sexp (which might not be an atom, in which case it should evaluate to one) into different cases, for example for different statements, or a lambda. To write this down without absurd amounts of boilerplate, having a syntax for strings beforehand would be nice (maybe quotation as well). Completing this would be a huge step towards usability, and a great proof-of-concept.
 
+## Interpreter parameters
+
+Other languages, like Coq for example have a stateful interpreter, meaning that it is possible for example set how error messages should be printed, or what parameters should be introduced automatically. To mimic this, one can create a state type `S` that captures all those options, and an `eval` function of type `S -> T -> M T'`, where `T` is the type that should correspond to the top-level non-terminal. Then, the evaluator can offer a statement like `setflags` that takes a term that should evaluate to something of type `S`, and sets the evaluator to `eval s`.
+
 # Probably needs a feature that has not yet been implemented
 
 ## Strings
