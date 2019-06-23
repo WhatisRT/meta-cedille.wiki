@@ -10,6 +10,14 @@ This has been done, see [here](https://github.com/WhatisRT/meta-cedille/blob/mas
 
 Implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/ListTest.mced), currently in base 2 with a ν prefix. It would probably be worthwhile to extend this to a base 10 notation, and maybe 8 and 16 as well. Later on, one could think about decimal fractions and scientific notation.
 
+## Comments
+
+See [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/Comment.mced).
+
+## Strings
+
+See [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/String.mced). Currently, there is no support for escaping, or a syntax for 'char'. Also, it would be nice to have a special syntax for 'name', which needs a non-empty string.
+
 # Very likely possible
 
 The features here are similar to features that have been implemented or there is a very clear path on implementing them.
@@ -33,16 +41,6 @@ As the basic lisp syntax of a tree of parentheses is a LL1 grammar, this should 
 ## Interpreter parameters
 
 Other languages, like Coq for example have a stateful interpreter, meaning that it is possible for example set how error messages should be printed, or what parameters should be introduced automatically. To mimic this, one can create a state type `S` that captures all those options, and an `eval` function of type `S -> T -> M T'`, where `T` is the type that should correspond to the top-level non-terminal. Then, the evaluator can offer a statement like `setflags` that takes a term that should evaluate to something of type `S`, and sets the evaluator to `eval s`.
-
-# Probably needs a feature that has not yet been implemented
-
-## Strings
-
-This is generally similar to the entry about list notation, but to allow any unicode character (instead of having to hardcode a list of allowed characters), it is necessary to be able to specify a parse rule like: match any character except `'\' and '"'`, see issue #6.
-
-## Comments
-
-As with strings, comments also need some sort of wildcard parsing rule.
 
 ## Parsing with arbitrary functions
 
