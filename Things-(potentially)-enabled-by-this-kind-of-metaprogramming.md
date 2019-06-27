@@ -18,6 +18,14 @@ See [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/Comment.mce
 
 See [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/String.mced). Currently, there is no support for escaping, or a syntax for 'char'. Also, it would be nice to have a special syntax for 'name', which needs a non-empty string.
 
+## Parsing with arbitrary functions (i.e. unrestricted grammars)
+
+The way to do this is to have the parser parse any input just as a string. That string then is available to the evaluator, which can do arbitrary things with it. There is a small demo [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/CSGDemo.mced). After loading this file, the repl will only accept strings of the form `a^nb^nc^n` or permutations of these, and will do nothing if the string is correct, or print an error message otherwise. This could be used to write a monadic parser library that could be used to modify the syntax, instead of using the built-in solution.
+
+## Hiding syntax
+
+This is about hiding the underlying theory, by making its syntax inaccessible. This is being demonstrated by the previous entry: after having loaded the [CSGDemo](https://github.com/WhatisRT/meta-cedille/blob/master/test/CSGDemo.mced), there is no way of breaking back out into the old language.
+
 # Very likely possible
 
 The features here are similar to features that have been implemented or there is a very clear path on implementing them.
@@ -42,10 +50,6 @@ As the basic lisp syntax of a tree of parentheses is a LL1 grammar, this should 
 
 Other languages, like Coq for example have a stateful interpreter, meaning that it is possible for example set how error messages should be printed, or what parameters should be introduced automatically. To mimic this, one can create a state type `S` that captures all those options, and an `eval` function of type `S -> T -> M T'`, where `T` is the type that should correspond to the top-level non-terminal. Then, the evaluator can offer a statement like `setflags` that takes a term that should evaluate to something of type `S`, and sets the evaluator to `eval s`.
 
-## Parsing with arbitrary functions
-
-While parsing is currently limited to LL1 grammars, it seems possible to break this limitation from within the language itself, as soon as wildcard parsing is available. The way to do this is to have the parser parse any input just as a string. That string then is available to the evaluator, which can do arbitrary things with it.
-
 # Speculative
 
 These entries require a lot more work to do than the above, and as such, while there seems to be no obstruction to implement them, it is more likely that such an obstruction just has not been found yet.
@@ -56,7 +60,7 @@ It seems that the most natural way of doing this would be to follow what has bee
 
 ## Hiding cedille theory
 
-After inductive datatypes are available, it might be interesting to hide the underlying cedille theory and just work with a theory that looks very much like CoIC. To do this, one would introduce a new namespace (i.e. just a prefix, let's call it `new` for now), and then reimplement the term and statement types to prefix everything with `new`, and without the constructors for the cedille specific term constructors. Then, if one switches to an evaluator, the environment is essentially locked-in into this new namespace, with no way of breaking out.
+After inductive datatypes are available, it might be interesting to hide the underlying cedille theory and just work with a theory that looks very much like CoIC. To do this, one would introduce a new namespace (i.e. just a prefix, let's call it `new` for now), and then reimplement the term and statement types to prefix everything with `new`, and without the constructors for the cedille specific term constructors. Then, if one switches to an evaluator, the environment is essentially locked-in into this new namespace, with no way of breaking out. A limited version of this has already been implemented, but without defining a new theory. See above.
 
 ## Implementing other logics
 
