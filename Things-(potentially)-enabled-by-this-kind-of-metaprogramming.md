@@ -84,7 +84,10 @@ With the `cmd` statement, it is already possible to make calls to the system she
 
 ## Implicit arguments, type classes
 
-As errors are reported back when statements are executed, it is possible to try to define a term, and in case the definition fails, try to substitute a variable in the term based on the type error. This probably requires some fine tuning to return errors that contain useful information. This would open up the possibility to have import custom algorithms to infer arguments from libraries.
+There are two potential ways of doing this: Via error messages of the interpreter or by writing a typechecker in the language itself, that can be modified to return any sort of information.
+- Via error messages: Errors are reported back when statements are executed, so it is possible to try to define a term, and in case the definition fails, try to substitute a variable in the term based on the type error. This probably requires some fine tuning to return errors that contain useful information.
+- Via custom typechecker: As terms are available within the language itself, the language can in particular implement a function that typechecks terms, and returns arbitrary information about them. This information can then be used to generate equations for a unification algorithm or other information. Then, holes are filled, and the final term is passed to the actual typechecker. This option seems way more flexible, but also possibly a bit slower.
+This would open up the possibility to have import custom algorithms to infer arguments from libraries.
 
 ## Inspecting function definitions
 
