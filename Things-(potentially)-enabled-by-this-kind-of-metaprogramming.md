@@ -40,7 +40,7 @@ To compile a function, one can use erasure on a term and its dependencies to get
 
 ## Quotation
 
-The syntax for quotation is quite simple: just choose any special bracket or prefix character and put that into a parsing rule. Then, to generate the quoted representation from that term, one has to recurse over it (recursion on terms is currently not implemented, but certainly possible, as it is just a church encoded datatype that should meet all the requirements). Quasiquotation is more difficult and seems to require a reimplementation of the term datatype.
+The syntax for quotation is quite simple: just choose any special bracket or prefix character and put that into a parsing rule. Then, to generate the quoted representation from that term, one has to recurse over it, which should be possible with the weaker form of recursion of church encodings. Quasiquotation is more difficult and seems to require a reimplementation of the term datatype.
 
 ## Lisp style syntax
 
