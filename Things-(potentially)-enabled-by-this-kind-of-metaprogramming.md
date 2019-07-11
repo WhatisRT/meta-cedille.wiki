@@ -26,13 +26,13 @@ The way to do this is to have the parser parse any input just as a string. That 
 
 This is about hiding the underlying theory, by making its syntax inaccessible. This is being demonstrated by the previous entry: after having loaded the [CSGDemo](https://github.com/WhatisRT/meta-cedille/blob/master/test/CSGDemo.mced), there is no way of breaking back out into the old language.
 
+## List notation
+
+As there is no way to infer the type parameter, it has to be specified as well. The syntax is `τ[T| t1 , ... , tn]`, and the implementation is [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/ListNotation.mced).
+
 # Very likely possible
 
 The features here are similar to features that have been implemented or there is a very clear path on implementing them.
-
-## List notation
-
-The parse rules are similar to the rules for natural numbers, and they would return a list of terms. As there is no way to infer the type parameter, it has to be specified as well, for example with a syntax like `[T| t1 , ... , tn]`. From there, replace that term with `[...[<cons T> t1] ... <nil T> ...]`, which is a simple fold over the list.
 
 ## Compilation
 
