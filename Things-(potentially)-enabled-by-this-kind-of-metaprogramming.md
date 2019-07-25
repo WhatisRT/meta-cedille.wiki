@@ -30,6 +30,10 @@ This is about hiding the underlying theory, by making its syntax inaccessible. T
 
 As there is no way to infer the type parameter, it has to be specified as well. The syntax is `τ[T| t1 , ... , tn]`, and the implementation is [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/ListNotation.mced).
 
+## Quotation
+
+The syntax for quotation is `θ{...}`, and it is implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/QuoteTerm.mced). Quasiquotation is more difficult and seems to require a reimplementation of the term datatype.
+
 # Very likely possible
 
 The features here are similar to features that have been implemented or there is a very clear path on implementing them.
@@ -37,10 +41,6 @@ The features here are similar to features that have been implemented or there is
 ## Compilation
 
 To compile a function, one can use erasure on a term and its dependencies to get untyped lambda terms, and then write them to a string in such a way that some compiler for untyped lambda calculus, or scheme, or some other target can read it (this requires recursion on terms). As the meta terms in the theory are part of the pure language, it seems easiest to only allow compilation for terms that erase to pure lambda terms, and work on that restriction later. As it is possible to call the system shell directly, the compiler can then be invoked and a binary can be produced. Note that this will always work, no matter how complicated the syntax becomes! There are also some more advanced features that are potentially possible, see at Speculative.
-
-## Quotation
-
-The syntax for quotation is quite simple: just choose any special bracket or prefix character and put that into a parsing rule. Then, to generate the quoted representation from that term, one has to recurse over it, which should be possible with the weaker form of recursion of church encodings. Quasiquotation is more difficult and seems to require a reimplementation of the term datatype.
 
 ## Lisp style syntax
 
