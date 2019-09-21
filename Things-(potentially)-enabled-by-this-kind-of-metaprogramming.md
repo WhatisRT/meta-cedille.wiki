@@ -50,6 +50,10 @@ As the basic lisp syntax of a tree of parentheses is a LL1 grammar, this should 
 
 Other languages, like Coq for example have a stateful interpreter, meaning that it is possible for example set how error messages should be printed, or what parameters should be introduced automatically. To mimic this, one can create a state type `S` that captures all those options, and an `eval` function of type `S -> T -> M T'`, where `T` is the type that should correspond to the top-level non-terminal. Then, the evaluator can offer a statement like `setflags` that takes a term that should evaluate to something of type `S`, and sets the evaluator to `eval s`.
 
+## IO monad
+
+There is a statement (`runMeta`, implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/Stmts.mced)) that can run arbitrary computations of type `M metaResult` (where `M` is the meta monad). There is no reason why this couldn't be `M X` for an arbitrary type `X`, however for polymorphism, one would either have to specify the type in the statement call, or wait until we have some inference algorithm.
+
 # Speculative
 
 These entries require a lot more work to do than the above, and as such, while there seems to be no obstruction to implement them, it is more likely that such an obstruction just has not been found yet.
@@ -77,10 +81,6 @@ There are many details to work out here, but there is nothing here that seems di
 ## Improved datatypes for compilation
 
 Instead of relying on the encodings that are necessary in cedille, it would be better to compile to types that are more efficient. They should still be isomorphic to the types that were in the original source, but the unary `nat` could be compiled to a binary `bignat` for example, and the `char` datatype would compile to a `uint32` type. Constructors and some other functions (like addition, multiplication, etc.) should also be mapped to their faster equivalents. This could be done via special tags (which then could be automatically generated for inductive datatypes). This should result in already reasonably performant compiled code. 
-
-## IO monad
-
-With the `cmd` statement, it is already possible to make calls to the system shell. This should be enough to provide some basic capabilites for reading/writing files or stdio.
 
 ## Implicit arguments, type classes
 
