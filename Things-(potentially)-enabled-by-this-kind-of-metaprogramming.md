@@ -52,7 +52,7 @@ Other languages, like Coq for example have a stateful interpreter, meaning that 
 
 ## IO monad
 
-There is a statement (`runMeta`, implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/Stmts.mced)) that can run arbitrary computations of type `M metaResult` (where `M` is the meta monad). There is no reason why this couldn't be `M X` for an arbitrary type `X`, however for polymorphism, one would either have to specify the type in the statement call, or wait until we have some inference algorithm.
+There is a statement (`runMeta`, implemented [here](https://github.com/WhatisRT/meta-cedille/blob/master/test/Stmts.mced)) that can run arbitrary computations of type `M metaResult` (where `M` is the meta monad). There is no reason why this couldn't be `M X` for an arbitrary type `X`, however for polymorphism, one would either have to specify the type in the statement call, or wait until we have some inference algorithm. Inside `M`, we can execute arbitrary calls in the system shell, so we can use it as an `IO` monad.
 
 # Speculative
 
