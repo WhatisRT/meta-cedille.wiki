@@ -14,6 +14,6 @@ Some of the choices for syntax have been made quite arbitrarily, and suggestions
 
 The links here are sorted from new to old.
 
-- https://www.twitch.tv/videos/587383530
+- https://www.youtube.com/watch?v=sT5wlXA1bEA
 - https://www.youtube.com/watch?v=QW37iWVSN5Y
 - https://www.youtube.com/watch?v=cP9iTwitadQ
